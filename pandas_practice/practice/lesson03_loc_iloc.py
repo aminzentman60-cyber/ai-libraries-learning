@@ -9,26 +9,26 @@ information = pd.DataFrame({
 }, index = ["m1","m2","m3","m4","m5" ])
 
 
-#print(information.loc["m3"]) #pishbini یه سری میده بهم که کلا اعداد برچسب  ام 3 رو به صورت ستون مینویسه
+print(information.loc["m3"]) 
 
-#print(information.iloc[2])   #pishbini پیش بینی من در اینجا مثل بالایی هست
+print(information.iloc[2])   
 
 slice_1 = information.loc["m2" : "m4"]
 slice_2 = information.iloc[1:4]
 
-#print(slice_1,slice_2)
+print(slice_1,slice_2)
 
-#print(slice_1.shape) #pishbini : 5,3 و محتواشون دقیقا یکیه
-#print(slice_2.shape) #pishbini : 5,3 و محتواشون دقیقا با بالاهم یکیه
+print(slice_1.shape) 
+print(slice_2.shape) 
 
-get_score = information.loc["m2" , "score"] #pishbini : یک عدد ساده به نظرم خواهد بود چون به هر حال مشخص کردم تز تیم برچسب مقدار این ستون رو بده و به نظرم یه عدد شاده باید باشه
+get_score = information.loc["m2" , "score"] 
 
-#print(type(get_score)) # نوعش هم int  بود
+print(type(get_score)) 
 
 getting_special_value = information.loc["m1" :  , ["opponent" , "first_serve_pct"] ]
 getting_special_value2 = information.iloc[0:3 , 1:3]
 
 
-print(getting_special_value2) # pishbini :  شکل خروجی دیتا فریم خواهد بود با شکل سه سطر و 2 ستون یعنی 3,2
+print(getting_special_value2) 
 
 

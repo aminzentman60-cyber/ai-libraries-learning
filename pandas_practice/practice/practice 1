@@ -20,8 +20,8 @@ s1 = pd.concat([information,new_row])
 print(s1)
 
 print(s1["score"]) 
-print(s1.shape) # 
-print(s1.index) #
+print(s1.shape) 
+print(s1.index) 
 
 
 
