@@ -9,29 +9,36 @@ information = information = pd.DataFrame({
 }, index = ["m1","m2","m3","m4","m5" ])
 
 
-getting_number = information[information["score"] > 5 ] #pishibini : از ستون نمره هرچی بالای 5 باشه چاپ میکنه
-#print(getting_number.shape) #pushbini : 3,1
-#print(getting_number)
+getting_number = information[information["score"] > 5 ] 
+print(getting_number.shape) #Prediction: 3,1 >> actual : 3,4
+print(getting_number)
+getting_number1 = information["score"] > 5 
+print(getting_number1)
 
 
-getting_number2 = information[(information["score"] > 5 ) & (information["unforced_errors"] < 15)]
 
-#print(getting_number2) # pishbini :  به نظرم m1,m3,m5
 
-getting_number3 = information[(information["score"] > 4 ) & (information["first_serve_pct"]  <= 90)] # pishbini m1 , m3 , m5
+#getting_number2 = information[information["score"] > 5  & information["unforced_errors"] < 15]
+#getting_number2 = information[information["score"] > 5  and information["unforced_errors"] < 15]
 
-#print(getting_number3)
+#print(getting_number2) 
 
-getting_number4 = information[(information["score"] > 4 ) and (information["first_serve_pct"]  <= 90)]
+getting_number3 = information[(information["score"] < 4 ) | (information["first_serve_pct"]  >= 90)] # Prediction: m1, m3, m5 >> Actual: m4, m5 
 
-#print(getting_number4) # pishbini value error
+print(getting_number3)
+
+#getting_number4 = information[(information["score"] < 4 ) and (information["first_serve_pct"]  >= 90)]
+
+#print(getting_number4) # Prediction: value error >> correct
 
 min_data = information["score"].mean()
 
 
 getting_number5 = information.loc[information ["score"] > min_data , ["score" ,"opponent"]]
+print(getting_number5)
+getting_number6 = information["score"] > min_data
+print(getting_number6.sum()) # Prediction: 0 (all False) >> Actual: 3
+print(getting_number6)
 
-#print(getting_number5)
-
-getting_number6 = information[~(information["score"] > 5) ]
-#print(getting_number6)
+getting_number7 = information[~(information["score"] > 5) ]
+print(getting_number7) # Prediction: (2, 4) >> correct
