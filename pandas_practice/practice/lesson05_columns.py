@@ -25,7 +25,7 @@ print(information)
 
 information["surface"] = "hard"
 
-information=information.drop(columns=["surface"]) # Prediction : # Prediction: surface gets removed >>  still there, result was not assigned back
+information.drop(columns=["surface"]) # Prediction : # Prediction: surface gets removed >>  still there, result was not assigned back
 print(information.columns)
 
 #information["new_colums"] = [1,2,3] # Prediction : value error >> correct

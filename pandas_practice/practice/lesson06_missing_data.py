@@ -18,7 +18,26 @@ all_isna2 = information.isna().sum().sum()
 #print(how_many_isna)
 #print(all_isna)
 
-what_isna = information["score"].isna()
-a = np.where(what_isna == True , what_isna.index , None)
 
-print(a)
+what_isna = information["score"].isna()
+find = np.where(what_isna == True , what_isna.index , np.nan) #pishbini : m3
+#print(find)
+
+drop = information.dropna()
+
+#print(drop) #prediction : 1,4
+
+nan_score = information.dropna(subset =["score"])
+#print(nan_score) #prediction : 4,4
+
+
+first_fillna = information["score"].fillna(0)
+second_fillna = information["score"].fillna(information["score"].mean())
+
+#print(first_fillna.mean()) #prediction : 3.8
+#print(second_fillna.mean())#predicion : 4.75
+
+erorr = information["score"] == np.nan # prediction خروجیرو نمیدونم ولی میدونم به ارور میخوریم چون   nan  خودش رو هم حساب نمیکنه به عنوان عدد پس احتمالا شاید بگه همچین ایتمی اصلا وجود نداره
+
+print(erorr)
+
