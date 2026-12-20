@@ -25,12 +25,10 @@ print(information)
 
 information["surface"] = "hard"
 
-information.drop(columns=["surface"]) # Prediction : # Prediction: surface gets removed >> Actual: still there, result was not assigned back
+information=information.drop(columns=["surface"]) # Prediction : # Prediction: surface gets removed >>  still there, result was not assigned back
 print(information.columns)
 
 #information["new_colums"] = [1,2,3] # Prediction : value error >> correct
 #print(information)
 
-#information["new_colums2"] = pd.Series([1,2,3,4,5]) # Prediction : an error >> Actual: no error, whole column is NaN
-# Why: Series aligns by index labels (0..4), not position, so nothing matches m1..m5
-#print(information)
+#information["new_colums2"] = pd.Series([1,2,3,4,5]) # Prediction : an error >>  no error, whole column is NaN
