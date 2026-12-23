@@ -37,7 +37,7 @@ second_fillna = information["score"].fillna(information["score"].mean())
 print(first_fillna.mean()) #prediction : 3.8 >> correct
 print(second_fillna.mean())#predicion : 4.75 >> correct
 
-erorr = information["score"] == np.nan # Prediction: an error >> no error, all False
+#erorr = information["score"] == np.nan # Prediction: an error >> no error, all False
 
-print(erorr)
+#print(erorr)
 

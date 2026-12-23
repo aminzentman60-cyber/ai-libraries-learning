@@ -1,4 +1,4 @@
-import pandas as pd
+printimport pandas as pd
 import numpy as np
 
 df = pd.DataFrame({
@@ -35,4 +35,5 @@ print(f_max.idxmax())
 #error2 = df.groupby("surface") # prediction : همچین اتفاقی هم وی کد بالاتر اتفاق افتاد ولی فکر کنم در اصل گروه بندی میکنه برای خودش ولی چون محاسبه ای انجام نمیده چاپ نمیکنه
 
 #print(error2)
-print(df.dtypes)
+
+
