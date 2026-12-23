@@ -10,34 +10,34 @@ information  = pd.DataFrame({
     
 }, index = ["m1","m2","m3","m4","m5"  ])
 
-how_many_isna = information.isna().sum() #pishbini : coulmns 2 = 1 coulmns 3 = 1 coulmns 4 = 2
+how_many_isna = information.isna().sum() #pishbini : coulmns 2 = 1 coulmns 3 = 1 coulmns 4 = 2 >> correct
 all_isna = how_many_isna.sum()
 #or
 all_isna2 = information.isna().sum().sum()
 
-#print(how_many_isna)
-#print(all_isna)
-
+print(how_many_isna)
+print(all_isna)
+print(all_isna2)
 
 what_isna = information["score"].isna()
-find = np.where(what_isna == True , what_isna.index , np.nan) #pishbini : m3
-#print(find)
+find = np.where(what_isna == True , what_isna.index , np.nan) #pishbini : m3 >>  correct >> # np.where returns 5 items (only m3 is real); simpler: information.index[what_isna]
+print(find)
 
 drop = information.dropna()
 
-#print(drop) #prediction : 1,4
+print(drop) #prediction : 1,4
 
 nan_score = information.dropna(subset =["score"])
-#print(nan_score) #prediction : 4,4
+print(nan_score) #prediction : 4,4  >> correct
 
 
 first_fillna = information["score"].fillna(0)
 second_fillna = information["score"].fillna(information["score"].mean())
 
-#print(first_fillna.mean()) #prediction : 3.8
-#print(second_fillna.mean())#predicion : 4.75
+print(first_fillna.mean()) #prediction : 3.8 >> correct
+print(second_fillna.mean())#predicion : 4.75 >> correct
 
-erorr = information["score"] == np.nan # prediction خروجیرو نمیدونم ولی میدونم به ارور میخوریم چون   nan  خودش رو هم حساب نمیکنه به عنوان عدد پس احتمالا شاید بگه همچین ایتمی اصلا وجود نداره
+erorr = information["score"] == np.nan # Prediction: an error >> no error, all False
 
 print(erorr)
 
