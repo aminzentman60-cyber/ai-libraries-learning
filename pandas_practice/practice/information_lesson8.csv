@@ -1,0 +1,11 @@
+opponent,surface,score,unforced_errors,first_serve_pct,won
+ali,hard,6,12,50,yes
+reza,clay,4,20,70,no
+sam,hard,7,9,80,yes
+omid,clay,3,25,40,no
+kian,hard,6,14,90,yes
+dara,grass,5,18,,no
+nima,clay,6,11,65,yes
+arman,hard,2,27,45,no
+babak,grass,7,8,85,yes
+saeed,clay,5,16,60,no

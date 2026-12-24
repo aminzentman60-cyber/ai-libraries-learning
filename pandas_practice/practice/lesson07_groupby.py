@@ -1,6 +1,6 @@
-printimport pandas as pd
+import pandas as pd
 import numpy as np
-
+ 
 df = pd.DataFrame({
     "opponent": ["ali", "reza", "sam", "omid", "kian"],
     "surface": ["hard", "clay", "hard", "clay", "hard"],
@@ -28,12 +28,14 @@ f = f_max.max()
 print(f)
 print(f_max.idxmax())
 
-#error1 = df.groupby("surface").mean()#prediction : value error  احتمالا چون ستونی ک بهش دادیم گرئه بندی کنه از نوع رشته هستش و نمیتونه میانگین یه رشته رو بگیره
+#error1 = df.groupby("surface").mean()# prediction: ValueError >> Actual: TypeError: dtype 'str' does not support operation 'mean'
 
 #print(error1)
 
-#error2 = df.groupby("surface") # prediction : همچین اتفاقی هم وی کد بالاتر اتفاق افتاد ولی فکر کنم در اصل گروه بندی میکنه برای خودش ولی چون محاسبه ای انجام نمیده چاپ نمیکنه
+#error2 = df.groupby("surface") # prediction: nothing is printed >> Actual: prints a DataFrameGroupBy object, not a table
 
 #print(error2)
+x = df.groupby("surface")["score"].count()
+print(x)
 
 
